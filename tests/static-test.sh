@@ -52,9 +52,18 @@ if (( generated_tools == 0 )); then
   echo "Generated probe tools are absent; source compilation checks passed."
 fi
 
-detected="$("${ROOT}/scripts/hsr-media-patch" detect)"
-[[ "${detected}" == *"|26.3.0.39832|"* ]]
-[[ "${detected}" == *"|27.0.0.41073|"* || "${detected}" == *"|27.0.0.41303|"* ]]
+# Exercise the installer's version gate without writing to any installed app.
+(
+  source "${ROOT}/scripts/hsr-media-patch" detect
+  assert_known_or_experimental stable 26.3.0.39832 0 0
+  for version in 27.0.0.41073 27.0.0.41303 27.0.0.41428; do
+    assert_known_or_experimental preview "${version}" 0 0
+  done
+  if (assert_known_or_experimental preview 27.0.0.41429 0 1) 2>/dev/null; then
+    print -u2 "Unexpected Preview build accepted without --experimental"
+    exit 1
+  fi
+)
 
 echo "Static tests passed."
 

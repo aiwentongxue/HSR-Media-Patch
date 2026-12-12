@@ -19,7 +19,7 @@ PREVIEW_APP="/Applications/CrossOver Preview.app"
 STABLE_TARGET="/Applications/CrossOver-HSR-MediaFix.app"
 PREVIEW_TARGET="/Applications/CrossOver Preview-HSR-MediaFix.app"
 STABLE_VERSION="26.3.0.39832"
-PREVIEW_VERSIONS=(27.0.0.41073 27.0.0.41303)
+PREVIEW_VERSIONS=(27.0.0.41073 27.0.0.41303 27.0.0.41428)
 
 mkdir -p "${LOG_DIR}" "${BACKUP_ROOT}"
 LOG_FILE="${LOG_DIR}/$(date +%Y%m%d-%H%M%S)-$$.log"
@@ -726,7 +726,7 @@ menu_install() {
   while true; do
     clear 2>/dev/null || true
     print -r -- "╔══════════════════════════════════════════╗"
-    print -r -- "║        HSR Media Patch v1.1.0            ║"
+    print -r -- "║        HSR Media Patch v1.2.0            ║"
     print -r -- "║  CrossOver 高分辨率过场动画黑屏修复      ║"
     print -r -- "╚══════════════════════════════════════════╝"
     print -r -- ""

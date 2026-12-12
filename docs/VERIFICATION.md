@@ -1,5 +1,16 @@
 # Verification Record
 
+## Preview 20261211 / 27.0.0.41428
+
+2026-12-12 在 Apple Silicon Mac（macOS 27.3）上测试 `cxpreview-20261211-rc1`，使用独立的 `win64` 容器。
+
+- 安装菜单识别该版本并创建修复副本。App 通过严格签名校验，`winegstreamer.so` 和 `libgstlibav.dylib` 加载成功。
+- 用 Wine 的 `IMFSourceReader` 解码 2560×1440、30 fps 的 H.264 测试片。原版选用 `vtdec_hw`，修补版在空缓存和沿用原版插件缓存时均选用 `avdec_h264`。
+- 三次测试都读到视频结尾，输出 60 帧 YUY2，每帧 7,372,800 字节。相邻帧的亮度采样值均有变化。三次均记录到 `gst_caps_is_fixed` 断言，解码程序均以状态码 0 退出。
+- 恢复菜单成功移除修复副本及其备份记录。
+
+这段测试片在原版上也能正常解码。发布者另行使用 v1.2.0 修复副本进入《崩坏：星穹铁道》，确认游戏内过场动画正常播放。
+
 ## Preview 20261111 / 27.0.0.41303
 
 2026-11-18 在 Apple Silicon Mac（macOS 27.3）上测试 `win64` 容器。

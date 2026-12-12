@@ -11,7 +11,7 @@
 
 ## 下载
 
-请解压 `HSR-Media-Patch-v1.1.0.zip` 后运行里面的安装脚本。发布版本可在 [GitHub Releases](../../releases) 获取。
+请解压 `HSR-Media-Patch-v1.2.0.zip` 后运行里面的安装脚本。发布版本可在 [GitHub Releases](../../releases) 获取。
 
 发布包已经包含安装脚本、恢复脚本、README、完整 GStreamer/FFmpeg framework
 和运行时探针。不要直接下载 GitHub 的 “Source code” 压缩包安装。
@@ -20,6 +20,7 @@
 
 | CrossOver 产品 | 兼容版本 | 运行时目录 | 验证结果 |
 | --- | --- | --- | --- |
+| CrossOver Preview `20261211` | `27.0.0.41428` | `lib/x86_64` | 已验证游戏内过场、1440p H.264 解码、副本安装及恢复 |
 | CrossOver Preview `20261111` | `27.0.0.41303` | `lib/x86_64` | 已验证游戏内过场及 1440p H.264 解码 |
 | CrossOver Preview | `27.0.0.41073` | `lib/x86_64` | 已验证游戏内高分辨率过场 |
 | 正式版 CrossOver | `26.3.0.39832` | `lib64` | 已验证游戏内高分辨率过场 |
@@ -72,7 +73,7 @@
 
 常见问题：
 
-- **macOS 阻止打开 `.command`**：右键选择“打开”。仍被阻止时，在终端运行 `xattr -cr HSR-Media-Patch-v1.1.0`。
+- **macOS 阻止打开 `.command`**：右键选择“打开”。仍被阻止时，在终端运行 `xattr -cr HSR-Media-Patch-v1.2.0`。
 - **提示 App 正在运行**：退出 CrossOver 和所有 Wine 游戏后重试。
 - **版本被拒绝**：上表列出了默认安装支持的版本。其他版本通过结构检查后，可在命令行用 `--experimental --yes` 试装。
 - **签名验证失败**：工具会停止并保留备份，不会继续覆盖。
@@ -106,8 +107,8 @@ SOURCE_OFFER.md
 源码维护者重新生成发布包：
 
 ```bash
-./scripts/build-release.sh 1.1.0
-./scripts/verify-release.sh dist/HSR-Media-Patch-v1.1.0.zip
+./scripts/build-release.sh 1.2.0
+./scripts/verify-release.sh dist/HSR-Media-Patch-v1.2.0.zip
 ```
 
 构建环境需要 macOS、Xcode Command Line Tools、`curl`、`tar` 和 `codesign`。
