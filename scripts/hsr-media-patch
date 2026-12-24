@@ -19,7 +19,8 @@ PREVIEW_APP="/Applications/CrossOver Preview.app"
 STABLE_TARGET="/Applications/CrossOver-HSR-MediaFix.app"
 PREVIEW_TARGET="/Applications/CrossOver Preview-HSR-MediaFix.app"
 STABLE_VERSION="26.3.0.39832"
-PREVIEW_VERSIONS=(27.0.0.41073 27.0.0.41303 27.0.0.41428)
+PATCH_VERSION=1.3.0
+PREVIEW_VERSIONS=(27.0.0.41073 27.0.0.41303 27.0.0.41428 27.0.0.41531)
 
 mkdir -p "${LOG_DIR}" "${BACKUP_ROOT}"
 LOG_FILE="${LOG_DIR}/$(date +%Y%m%d-%H%M%S)-$$.log"
@@ -184,7 +185,7 @@ inspect_app() {
   [[ -f "${wgs}" ]] || return 1
   arch="$(/usr/bin/lipo -archs "${wgs}" 2>/dev/null || true)"
   [[ "${arch}" == *x86_64* ]] || return 1
-  /usr/bin/otool -L "${wgs}" | /usr/bin/grep -Fq "@rpath/libgstreamer-1.0.0.dylib" || return 1
+  /usr/bin/otool -L "${wgs}" | /usr/bin/grep -F "@rpath/libgstreamer-1.0.0.dylib" >/dev/null || return 1
 
   if [[ -n "${expected}" && "${layout}" != "${expected}" ]]; then
     return 1
@@ -344,6 +345,7 @@ write_manifest() {
   cat > "${file}" <<EOF
 {
   "schema_version": 1,
+  "patch_version": "${PATCH_VERSION}",
   "backup_id": "$(json_escape "${backup_id}")",
   "product": "$(json_escape "${product}")",
   "product_version": "$(json_escape "${version}")",
@@ -366,7 +368,7 @@ EOF
 add_rpath_if_needed() {
   local wgs="$1"
   local rpath="$2"
-  if ! /usr/bin/otool -l "${wgs}" | /usr/bin/grep -Fq "${rpath}"; then
+  if ! /usr/bin/otool -l "${wgs}" | /usr/bin/grep -F "${rpath}" >/dev/null; then
     /usr/bin/install_name_tool -add_rpath "${rpath}" "${wgs}"
   fi
 }
@@ -578,7 +580,7 @@ restore_backup() {
       [[ -e "${stock_file}" ]] || continue
       /bin/mv "${stock_file}" "${lib_root}/${stock_file:t}"
     done
-    if /usr/bin/otool -l "${wgs}" | /usr/bin/grep -Fq "${rpath}"; then
+    if /usr/bin/otool -l "${wgs}" | /usr/bin/grep -F "${rpath}" >/dev/null; then
       /usr/bin/install_name_tool -delete_rpath "${rpath}" "${wgs}"
     fi
     /usr/bin/xattr -cr "${target_app}"
@@ -639,7 +641,7 @@ diagnose() {
     print -r -- ""
   done
   print -r -- "安装备份"
-  if list_backups | /usr/bin/grep -q .; then
+  if list_backups | /usr/bin/grep . >/dev/null; then
     list_backups | while IFS='|' read -r id product version mode target; do
       print -r -- "  ${id}  ${product} ${version}  ${mode}  ${target}"
     done
@@ -726,7 +728,7 @@ menu_install() {
   while true; do
     clear 2>/dev/null || true
     print -r -- "╔══════════════════════════════════════════╗"
-    print -r -- "║        HSR Media Patch v1.2.0            ║"
+    print -r -- "║        HSR Media Patch v${PATCH_VERSION}            ║"
     print -r -- "║  CrossOver 高分辨率过场动画黑屏修复      ║"
     print -r -- "╚══════════════════════════════════════════╝"
     print -r -- ""

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="${0:A:h:h}"
-ZIP="${1:-${ROOT}/dist/HSR-Media-Patch-v1.2.0.zip}"
+ZIP="${1:-${ROOT}/dist/HSR-Media-Patch-v1.3.0.zip}"
 TMP="$(/usr/bin/mktemp -d -t hsr-media-release.XXXXXX)"
 trap '/bin/rm -rf -- "${TMP}"' EXIT
 export HSR_MEDIA_USER_HOME="${TMP}/home"
